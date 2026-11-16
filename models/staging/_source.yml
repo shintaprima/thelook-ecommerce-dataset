@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: thelook_ecommerce
+    database: bigquery-public-data
+    schema: thelook_ecommerce
+    description: "Public e-commerce dataset in BigQuery"
+    tables:
+      - name: orders
+        description: "Raw customer orders table"
+        columns:
+          - name: order_id
+            tests:
+              - unique
+              - not_null
+          - name: status
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['Cancelled', 'Complete', 'Processing', 'Returned', 'Shipped']
