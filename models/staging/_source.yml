@@ -18,3 +18,17 @@ sources:
               - accepted_values:
                   arguments:
                     values: ['Cancelled', 'Complete', 'Processing', 'Returned', 'Shipped']
+      - name: order_items
+        description: "Raw order items each customer"
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
+      - name: products
+        description: "information about products"
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
