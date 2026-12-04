@@ -5,7 +5,7 @@ renamed AS (
     SELECT 
         order_id,
         user_id AS customer_id,
-        LOWER(TRIM(status)) AS order_status,
+        TRIM(status) AS order_status,
         gender,
         created_at,
         returned_at,

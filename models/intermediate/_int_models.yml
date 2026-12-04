@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_order_items_enriched
+    description: "merge all tables and create modification columns. 1 order_id could have more than one product_id"
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+      - name: order_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Cancelled', 'Complete', 'Processing', 'Returned', 'Shipped']
